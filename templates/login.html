@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background:linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+body::before{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+    animation:float 6s ease-in-out infinite;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+    border-radius:50%;
+    bottom:-150px;
+    left:-150px;
+    animation:float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float{
+    0%, 100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(30px);
+    }
+}
+
+.container{
+    position:relative;
+    z-index:10;
+}
+
+.card{
+    width:420px;
+    background:rgba(30, 41, 59, 0.7);
+    backdrop-filter:blur(20px) saturate(180%);
+    padding:45px;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    border:1px solid rgba(255, 255, 255, 0.12);
+    animation:slideInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideInUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo-section{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo{
+    width:50px;
+    height:50px;
+    background:linear-gradient(135deg, #10b981, #06b6d4);
+    border-radius:12px;
+    margin:0 auto 16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:white;
+    font-size:24px;
+    box-shadow:0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.card h1{
+    color:#f1f5f9;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:8px;
+    letter-spacing:-0.5px;
+    animation:fadeInDown 0.8s ease-out 0.1s both;
+}
+
+.card p{
+    color:#94a3b8;
+    font-size:14px;
+    margin-bottom:32px;
+    animation:fadeInDown 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInDown{
+    from{
+        opacity:0;
+        transform:translateY(-15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.input-wrapper{
+    position:relative;
+    margin-bottom:20px;
+    animation:fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.input-wrapper label{
+    display:block;
+    color:#cbd5e1;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:8px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+}
+
+input{
+    width:100%;
+    padding:14px 16px;
+    border:1.5px solid rgba(148, 163, 184, 0.2);
+    border-radius:12px;
+    background:rgba(15, 23, 42, 0.5);
+    color:#f1f5f9;
+    font-size:15px;
+    font-weight:500;
+    outline:none;
+    transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input::placeholder{
+    color:rgba(148, 163, 184, 0.5);
+}
+
+input:focus{
+    background:rgba(15, 23, 42, 0.8);
+    border-color:rgba(16, 185, 129, 0.5);
+    box-shadow:0 0 0 3px rgba(16, 185, 129, 0.1);
+    transform:translateY(-2px);
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:8px;
+    transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation:fadeInUp 0.8s ease-out 0.4s both;
+    box-shadow:0 8px 20px rgba(16, 185, 129, 0.3);
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(16, 185, 129, 0.4);
+}
+
+.btn:active{
+    transform:translateY(-2px);
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    margin:28px 0;
+    animation:fadeInUp 0.8s ease-out 0.45s both;
+}
+
+.divider::before,
+.divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:rgba(148, 163, 184, 0.2);
+}
+
+.divider span{
+    color:#64748b;
+    font-size:13px;
+    padding:0 12px;
+    font-weight:600;
+}
+
+.google-container{
+    display:flex;
+    justify-content:center;
+    animation:fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.link{
+    text-align:center;
+    margin-top:28px;
+    font-size:14px;
+    animation:fadeInUp 0.8s ease-out 0.55s both;
+}
+
+.link a{
+    color:#10b981;
+    text-decoration:none;
+    font-weight:700;
+    position:relative;
+    transition:all 0.3s ease;
+    cursor:pointer;
+}
+
+.link a::after{
+    content:'';
+    position:absolute;
+    bottom:-2px;
+    left:0;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg, #10b981, #06b6d4);
+    transition:width 0.3s ease;
+}
+
+.link a:hover::after{
+    width:100%;
+}
+
+.link span{
+    color:#94a3b8;
+}
+
+@media(max-width:480px){
+    .card{
+        width:90%;
+        padding:30px;
+    }
+    
+    .card h1{
+        font-size:24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="logo-section">
+            <div class="logo">✓</div>
+            <h1>Welcome Back</h1>
+            <p>Login to access your dashboard</p>
+        </div>
+
+        <form action="/login-user" method="POST">
+            <div class="input-wrapper">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <button class="btn" type="submit">Sign In</button>
+        </form>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+        <div class="google-container">
+            <div id="g_id_onload"
+                 data-client_id="532780691636-ob23u4jmm69r508kthhg1bjcrmcclamc.apps.googleusercontent.com"
+                 data-callback="handleCredentialResponse">
+            </div>
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-size="large"
+                 data-theme="outline">
+            </div>
+        </div>
+
+        <div class="link">
+            <span>Don't have an account?</span> <a href="/register">Create Account</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function handleCredentialResponse(response){
+    fetch('/google-login',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({token:response.credential})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.success){
+            window.location='/dashboard';
+        }else{
+            alert("Google Login Failed");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
